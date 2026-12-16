@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concept website for Tonino Lamborghini Residences, Gurugram. Portfolio piece, not an official site.">
+<title>Tonino Lamborghini Residences, Gurugram — Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0908; --ink2:#12100e; --ink3:#1a1714;
+  --gold:#c9a96a; --gold2:#e6cf9c; --goldDim:#8a7346;
+  --ivory:#efe8dc; --mute:#9b9285; --line:rgba(201,169,106,.22);
+  --red:#ff3b1f;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--ivory)}
+body{font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+picture{display:contents}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* grain */
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;
+  padding:22px clamp(20px,4vw,56px);transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(10,9,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px;border-color:var(--line)}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand b{font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:.32em;text-transform:uppercase}
+.brand small{font-size:9.5px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;margin-top:6px}
+.nav ul{display:flex;gap:clamp(18px,2.6vw,40px);list-style:none;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase}
+.nav ul a{opacity:.72;transition:opacity .3s;position:relative}
+.nav ul a:hover{opacity:1}
+.nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--gold);transition:right .4s}
+.nav ul a:hover::after{right:0}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--gold);color:var(--gold2);padding:13px 24px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-family:var(--sans);font-weight:500;background:transparent;cursor:pointer;transition:background .4s,color .4s}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.btn.fill{background:var(--gold);color:var(--ink)}
+.btn.fill:hover{background:var(--gold2)}
+@media (max-width:700px){.brand b{font-size:14px;letter-spacing:.2em}.brand small{font-size:8px;letter-spacing:.3em}#heroGrad{background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.3) 50%,transparent 70%)!important}#c1{right:20px}.facts{font-size:10.5px;flex-direction:column;gap:6px}.facts span+span::before{display:none}}
+@media (max-width:980px){.nav ul{display:none}.nav .btn{padding:10px 16px;font-size:10px}}
+
+
+.navR{display:flex;align-items:center;gap:14px}
+.menuBtn{display:none;width:44px;height:44px;border:1px solid var(--line);background:transparent;cursor:pointer;position:relative}
+.menuBtn i{position:absolute;left:12px;right:12px;height:1px;background:var(--ivory);transition:transform .45s cubic-bezier(.7,0,.2,1),top .45s}
+.menuBtn i:first-child{top:18px}.menuBtn i:last-child{top:25px}
+.menu-open .menuBtn i:first-child{top:21.5px;transform:rotate(45deg)}
+.menu-open .menuBtn i:last-child{top:21.5px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:75;background:#080706;display:flex;flex-direction:column;justify-content:center;padding:90px 28px 40px;
+  clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu-open .menu{clip-path:inset(0);visibility:visible}
+.menu ul{list-style:none}
+.menu li{border-bottom:1px solid var(--line);overflow:hidden}
+.menu a{display:flex;align-items:baseline;gap:18px;padding:16px 0;font-family:var(--serif);font-weight:300;font-size:clamp(30px,8.5vw,44px);line-height:1.05;
+  transform:translateY(100%);transition:transform .7s cubic-bezier(.2,.7,.1,1)}
+.menu a small{font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--gold)}
+.menu-open .menu a{transform:none}
+.menu li:nth-child(2) a{transition-delay:.05s}.menu li:nth-child(3) a{transition-delay:.1s}.menu li:nth-child(4) a{transition-delay:.15s}.menu li:nth-child(5) a{transition-delay:.2s}.menu li:nth-child(6) a{transition-delay:.25s}
+.menu p{margin-top:36px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+.menu-open{overflow:hidden}
+.menu-open .nav{background:transparent;border-color:transparent;backdrop-filter:none}
+@media (max-width:980px){.menuBtn{display:block}}
+@media (max-width:520px){.navR .btn{display:none}}
+
+/* ---------- INTRO ---------- */
+#intro{position:relative;height:980vh}
+@media (max-width:700px){#intro{height:620vh}.grain{animation:none;opacity:.05}}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0;will-change:opacity,transform}
+
+/* car */
+#carWrap{position:absolute;left:0;top:0;transform-origin:49.55% 58.06%;will-change:transform,opacity}
+#carWrap img{width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:radial-gradient(ellipse 48% 22% at 51% 53%,#000 60%,transparent 100%);
+          mask-image:radial-gradient(ellipse 48% 22% at 51% 53%,#000 60%,transparent 100%)}
+#carImg{filter:brightness(0);transition:filter 2.4s ease 1.3s}
+.lit #carImg{filter:brightness(.2) contrast(1.1)}
+.hl{position:absolute;width:13%;aspect-ratio:2.2/1;top:54.6%;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(235,242,255,.32) 0,rgba(190,210,255,.12) 40%,transparent 70%);
+  mix-blend-mode:screen;opacity:0;pointer-events:none}
+.hl.l{left:25.8%}.hl.r{left:73.8%}
+#carWrap #carLit{position:absolute;inset:0;opacity:0;filter:brightness(1.6) contrast(1.15);
+  -webkit-mask-image:radial-gradient(ellipse 7.5% 3.4% at 25.8% 54.6%,#000 35%,transparent 100%),radial-gradient(ellipse 7.5% 3.4% at 73.8% 54.6%,#000 35%,transparent 100%);
+          mask-image:radial-gradient(ellipse 7.5% 3.4% at 25.8% 54.6%,#000 35%,transparent 100%),radial-gradient(ellipse 7.5% 3.4% at 73.8% 54.6%,#000 35%,transparent 100%)}
+.lit #carLit{animation:flick 1.3s steps(1) forwards}
+.lit .hl{animation:flick 1.3s steps(1) forwards}
+.hl.r{animation-delay:.08s!important}
+@keyframes flick{0%{opacity:0}8%{opacity:.9}12%{opacity:0}22%{opacity:.6}26%{opacity:.1}38%{opacity:1}100%{opacity:1}}
+.beam{position:absolute;left:50%;bottom:-6%;width:140%;height:42%;transform:translateX(-50%);opacity:0;
+  background:radial-gradient(ellipse 50% 60% at 50% 0,rgba(210,225,255,.10),transparent 70%);transition:opacity 2s ease 1.4s;pointer-events:none}
+.lit .beam{opacity:1}
+
+/* logo */
+#logo{position:absolute;left:0;top:0;width:100px;aspect-ratio:680/770;transform-origin:50% 50%;will-change:transform,opacity;opacity:0;z-index:6;
+  filter:drop-shadow(0 0 30px rgba(201,169,106,.35)) drop-shadow(0 8px 30px rgba(0,0,0,.6))}
+#logo img{width:100%;height:100%}
+#flash{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;z-index:5;pointer-events:none;opacity:0;
+  border:1px solid var(--gold2);box-shadow:0 0 40px 6px rgba(230,207,156,.45),inset 0 0 20px rgba(230,207,156,.4);transform:translate(-50%,-50%)}
+
+/* tower */
+#towerBox{position:absolute;left:0;top:0;transform-origin:62% 95%;will-change:transform;opacity:0}
+#towerBox img{width:100%;height:100%}
+.vign{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(ellipse 85% 75% at 50% 45%,transparent 55%,rgba(0,0,0,.65) 100%),
+  linear-gradient(180deg,rgba(0,0,0,.45) 0,transparent 22%,transparent 62%,rgba(0,0,0,.75) 100%)}
+#towerShade{position:absolute;inset:0;background:#000;pointer-events:none;opacity:1}
+
+/* intro copy */
+.copy{position:absolute;z-index:8;pointer-events:none}
+.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.display{font-family:var(--serif);font-weight:300;line-height:.98;letter-spacing:-.01em}
+.display em{font-style:italic;color:var(--gold2)}
+#c0{left:0;right:0;bottom:7vh;text-align:center}
+#c0 .eyebrow{opacity:0;transition:opacity 1.2s 2.4s}
+.lit #c0 .eyebrow{opacity:1}
+.scrollcue{margin:22px auto 0;width:1px;height:56px;background:linear-gradient(var(--gold),transparent);position:relative;overflow:hidden;opacity:0;transition:opacity 1s 3s}
+.lit .scrollcue{opacity:1}
+.scrollcue::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--ivory);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{to{top:110%}}
+#c1 .display,#c4 .display{text-shadow:0 4px 40px rgba(0,0,0,.6)}
+#c1{left:clamp(20px,6vw,96px);bottom:12vh;max-width:640px}
+#c1 .display{font-size:clamp(44px,7.2vw,112px);margin:18px 0 26px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory)}
+.facts span{display:flex;align-items:center;gap:28px}
+.facts span+span::before{content:"";width:4px;height:4px;background:var(--gold);transform:rotate(45deg);margin-left:-14px;margin-right:-14px}
+#c2{inset:0;display:grid;place-items:center;text-align:center}
+#c2 .display{font-size:clamp(56px,11vw,180px)}
+#c3{right:clamp(20px,5vw,80px);bottom:12vh;max-width:380px;text-align:right}
+#c3 .display{font-size:clamp(34px,4.4vw,64px);margin-top:14px}
+#c3 p{margin-top:14px;color:#cfc6b8;font-size:14px}
+#c4{inset:0;display:grid;place-items:center;text-align:center}
+#c4 .display{font-size:clamp(46px,8vw,128px);margin:16px 0}
+#c4 p{color:#ddd3c3;font-size:14px;letter-spacing:.06em}
+
+/* lift ride: floor counter in the middle of the lift */
+#ride{position:absolute;inset:0;z-index:6;opacity:0;pointer-events:none;--sy:0px}
+#ride .streaks{position:absolute;inset:0;opacity:0;mix-blend-mode:screen;
+  background:repeating-linear-gradient(180deg,transparent 0 140px,rgba(255,90,60,.10) 140px 141px,transparent 141px 260px,rgba(230,207,156,.08) 260px 261px);
+  background-position:0 var(--sy);
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 22%,transparent 34%,transparent 66%,#000 78%,#000 100%);
+          mask-image:linear-gradient(90deg,#000 0,#000 22%,transparent 34%,transparent 66%,#000 78%,#000 100%)}
+#ride .disp{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);text-align:center;min-width:clamp(150px,16vw,220px);
+  padding:20px 26px 18px;background:rgba(6,4,3,.78);border:1px solid rgba(201,169,106,.5);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 50px rgba(255,59,31,.18),inset 0 0 30px rgba(255,59,31,.08)}
+#ride .disp::before,#ride .disp::after{content:"";position:absolute;left:14%;right:14%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#ride .disp::before{top:-1px}#ride .disp::after{bottom:-1px}
+#ride .up{display:block;color:var(--red);font-size:12px;text-shadow:0 0 10px var(--red);animation:up 1s ease-in-out infinite;margin-bottom:6px}
+#ride .win{height:1em;overflow:hidden;font-family:var(--sans);font-weight:300;font-size:clamp(64px,8vw,112px);line-height:1;
+  color:#fff3ec;text-shadow:0 0 18px rgba(255,59,31,.85),0 0 40px rgba(255,59,31,.35);font-variant-numeric:tabular-nums;letter-spacing:.02em;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+#ride .strip{will-change:transform}
+#ride .strip div{height:1em}
+#ride small{display:block;margin-top:10px;font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+#ride .disp.arrived{animation:ding 1.4s ease-out}
+#ride .disp.arrived .win{color:var(--gold2);text-shadow:0 0 20px rgba(230,207,156,.7)}
+@keyframes ding{0%{box-shadow:0 0 0 0 rgba(230,207,156,.7),0 0 50px rgba(255,59,31,.18)}100%{box-shadow:0 0 0 40px rgba(230,207,156,0),0 0 50px rgba(255,59,31,.18)}}
+
+/* lift */
+#lift{opacity:0}
+#lift img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+#lobby{opacity:0}
+#lobby img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+#lobby .vign{background:radial-gradient(ellipse 90% 80% at 50% 50%,transparent 45%,rgba(0,0,0,.7) 100%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.6))}
+.door{position:absolute;top:0;bottom:0;width:50.5%;z-index:7;will-change:transform;
+  background:
+   repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
+   linear-gradient(180deg,#1b1714,#0e0c0b 60%,#151210);
+  box-shadow:inset 0 0 120px rgba(0,0,0,.8)}
+.door.l{left:0;transform:translateX(-101%);border-right:1px solid rgba(201,169,106,.5)}
+.door.r{right:0;transform:translateX(101%);border-left:1px solid rgba(201,169,106,.5)}
+.door::before{content:"";position:absolute;top:16%;bottom:16%;width:2px;background:var(--red);box-shadow:0 0 14px 2px rgba(255,59,31,.7),0 0 40px 6px rgba(255,59,31,.25)}
+.door.l::before{right:9%}.door.r::before{left:9%}
+.door::after{content:"";position:absolute;top:50%;width:46%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,169,106,.55),transparent)}
+.door.l::after{right:14%}.door.r::after{left:14%}
+#panel{position:absolute;top:8vh;left:50%;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:16px;opacity:0;
+  padding:12px 22px;border:1px solid rgba(201,169,106,.35);background:rgba(8,6,5,.85)}
+#panel .arr{color:var(--red);font-size:14px;text-shadow:0 0 10px var(--red);animation:up 1s ease-in-out infinite}
+@keyframes up{50%{transform:translateY(-3px);opacity:.5}}
+#floor{font-family:"Courier New",monospace;font-weight:700;font-size:30px;letter-spacing:.12em;color:var(--red);text-shadow:0 0 12px rgba(255,59,31,.9);min-width:4.2ch;text-align:center}
+#panel small{font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+
+.progress{position:absolute;right:clamp(16px,2.4vw,34px);top:50%;transform:translateY(-50%);z-index:9;display:flex;flex-direction:column;gap:14px;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.progress i{display:block;width:1px;height:90px;background:rgba(255,255,255,.12);margin:0 auto;position:relative}
+.progress i b{position:absolute;left:0;top:0;width:1px;background:var(--gold);height:0}
+@media (max-width:700px){.progress{display:none}}
+
+/* ---------- CONTENT ---------- */
+section.s{position:relative;padding:clamp(90px,13vw,180px) clamp(20px,6vw,96px)}
+.wrap{max-width:1320px;margin:0 auto}
+.h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.6vw,86px);line-height:1;letter-spacing:-.01em}
+.h2 em{font-style:italic;color:var(--gold2)}
+.lede{font-size:clamp(15px,1.15vw,17px);color:#cbc2b4;max-width:520px}
+.rule{display:flex;align-items:center;gap:18px;margin-bottom:34px}
+.rule::before{content:"";width:46px;height:1px;background:var(--gold)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.2s cubic-bezier(.2,.7,.1,1),transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+.clip{clip-path:inset(18% 0 18% 0 round 0);transition:clip-path 1.6s cubic-bezier(.7,0,.2,1)}
+.clip img{transform:scale(1.18);transition:transform 2.2s cubic-bezier(.2,.7,.1,1)}
+.clip.in{clip-path:inset(0 0 0 0)}
+.clip.in img{transform:scale(1)}
+
+/* about */
+#about{background:var(--ink)}
+.about{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,7vw,120px);align-items:center}
+.arch{border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:4/5}
+.arch img{width:100%;height:100%;object-fit:cover}
+.about .arch{max-width:520px}
+.about .h2{margin-bottom:34px}
+.about .lede+.lede{margin-top:18px}
+.sig{margin-top:44px;display:flex;gap:44px;flex-wrap:wrap}
+.sig div{border-top:1px solid var(--line);padding-top:16px;min-width:150px}
+.sig b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;color:var(--gold2)}
+.sig span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:900px){.about{grid-template-columns:1fr}.about .arch{max-width:none;aspect-ratio:3/4}}
+
+/* statement band */
+.band{height:120vh;position:relative;overflow:hidden}
+.band .bg{position:absolute;inset:-12% 0;background-size:cover;background-position:50% 30%;will-change:transform}
+.band .bg{background-image:url(assets/tower.webp)}
+@media (max-width:700px){.band .bg{background-image:url(assets/tower-m.webp)}.band{height:90vh}}
+.band .ov{position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0,rgba(10,9,8,.15) 24%,rgba(10,9,8,.2) 70%,var(--ink) 100%)}
+.band .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 20px}
+.band .h2{font-size:clamp(48px,8.4vw,140px);text-shadow:0 10px 60px rgba(0,0,0,.6)}
+
+/* everyday arches */
+#inside{background:var(--ivory);color:var(--ink)}
+#inside .h2 em{color:#8a6a33}
+#inside .lede{color:#5b5348}
+.insideHead{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:clamp(50px,6vw,90px)}
+.arches{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
+.arches figure{cursor:default}
+.arches .arch{aspect-ratio:3/4.2}
+.arches .arch img{transition:transform 1.4s cubic-bezier(.2,.7,.1,1)}
+.arches figure:hover .arch img{transform:scale(1.06)}
+.arches figcaption{margin-top:18px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(10,9,8,.18);padding-top:14px}
+.arches figcaption b{font-family:var(--serif);font-weight:400;font-size:26px}
+.arches figcaption span{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#7a7064}
+.arches figure:nth-child(2){margin-top:60px}
+@media (max-width:800px){.arches{grid-template-columns:1fr}.arches figure:nth-child(2){margin-top:0}}
+
+/* residences */
+#residences{background:var(--ink2)}
+.res{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,80px);align-items:center}
+.tabs{display:flex;flex-direction:column;margin-top:44px;border-top:1px solid var(--line)}
+.tab{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;color:var(--ivory);text-align:left;font:inherit}
+.tab b{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3vw,44px);line-height:1;transition:color .4s,padding .5s}
+.tab span{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.tab.on b,.tab:hover b{color:var(--gold2);padding-left:14px}
+.towerPick{position:relative;overflow:hidden;cursor:crosshair;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.towerPick img{width:100%}
+.towerPick .vign{background:linear-gradient(180deg,transparent 60%,rgba(18,16,14,.85))}
+#band{position:absolute;left:44%;width:31%;height:3.6%;top:40%;background:rgba(201,169,106,.42);border:1px solid var(--gold2);opacity:0;transition:opacity .3s,top .18s ease-out;pointer-events:none;box-shadow:0 0 30px rgba(230,207,156,.35)}
+.towerPick:hover #band,.towerPick.active #band{opacity:1}
+#bandTip{position:absolute;left:77%;top:40%;transform:translateY(-50%);font-size:10px;letter-spacing:.26em;text-transform:uppercase;background:var(--ink);border:1px solid var(--line);padding:9px 12px;white-space:nowrap;opacity:0;transition:opacity .3s,top .18s ease-out;pointer-events:none}
+.towerPick:hover #bandTip,.towerPick.active #bandTip{opacity:1;pointer-events:auto}
+.pickNote{position:absolute;left:22px;bottom:18px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ivory);opacity:.8}
+.pickNote .tap{display:none}
+@media (hover:none){.pickNote .hov{display:none}.pickNote .tap{display:inline}#bandTip{left:50%;right:auto;transform:translate(-50%,45%);font-size:9px}}
+.resInfo{margin-top:30px;min-height:70px;color:#cbc2b4;font-size:14.5px}
+.resInfo .btn{margin-top:22px}
+@media (max-width:900px){.res{grid-template-columns:1fr}}
+
+/* lift feature */
+#liftsec{background:#070605;overflow:hidden}
+.liftGrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.liftImg{position:relative;aspect-ratio:1/1;overflow:hidden}
+.liftImg img{width:100%;height:100%;object-fit:cover}
+.liftImg::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(0,0,0,.85)}
+.liftGrid .h2 em{color:#ff6a4d}
+@media (max-width:900px){.liftGrid{grid-template-columns:1fr}}
+
+/* location */
+#location{background:var(--ink)}
+.loc{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,100px)}
+.dist{list-style:none;border-top:1px solid var(--line)}
+.dist li{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .5s}
+.dist li:hover{padding-left:12px}
+.dist li b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2vw,30px)}
+.dist li small{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.dist li span{font-family:var(--serif);font-size:clamp(26px,2.4vw,38px);color:var(--gold2);font-weight:300}
+.dist li span i{font-style:normal;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--mute);margin-left:6px}
+.addr{margin-top:40px;font-size:13px;letter-spacing:.06em;color:#cbc2b4}
+@media (max-width:900px){.loc{grid-template-columns:1fr}}
+
+/* contact */
+#visit{background:var(--ink2);border-top:1px solid var(--line)}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}
+form label{display:flex;flex-direction:column;gap:10px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+form label.full{grid-column:1/-1}
+form input,form select{background:transparent;border:0;border-bottom:1px solid rgba(239,232,220,.25);color:var(--ivory);font:300 17px var(--sans);padding:8px 0 12px;outline:none;transition:border-color .3s;border-radius:0;-webkit-appearance:none;appearance:none}
+form select option{background:var(--ink2)}
+form input:focus,form select:focus{border-color:var(--gold)}
+form .btn{grid-column:1/-1;justify-self:start;margin-top:10px}
+#thanks{grid-column:1/-1;font-family:var(--serif);font-size:26px;color:var(--gold2);display:none}
+@media (max-width:900px){.visit{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+footer{padding:60px clamp(20px,6vw,96px) 40px;background:#050404;border-top:1px solid var(--line);font-size:11.5px;color:var(--mute)}
+.foot{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+.foot p+p{margin-top:10px}
+.foot .brand b{font-size:16px}
+@media (max-width:800px){.foot{grid-template-columns:1fr}}
+
+.fab{position:fixed;right:clamp(16px,2.4vw,34px);bottom:clamp(16px,2.4vw,30px);z-index:70;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s;pointer-events:none}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
+.fab.on.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){.grain{animation:none}.rv,.clip,.clip img{transition:none!important;opacity:1;transform:none;clip-path:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="brand"><b>Tonino Lamborghini</b><small>Residences · Gurugram</small></a>
+  <ul>
+    <li><a href="#about">The Project</a></li>
+    <li><a href="#inside">Interiors</a></li>
+    <li><a href="#residences">Residences</a></li>
+    <li><a href="#liftsec">The Lift</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <div class="navR"><a href="#visit" class="btn">Book a visit</a><button class="menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></div>
+</nav>
+<div class="menu" id="menu" aria-hidden="true">
+  <ul>
+    <li><a href="#about"><small>01</small>The Project</a></li>
+    <li><a href="#inside"><small>02</small>Interiors</a></li>
+    <li><a href="#residences"><small>03</small>Residences</a></li>
+    <li><a href="#liftsec"><small>04</small>The Lift</a></li>
+    <li><a href="#location"><small>05</small>Location</a></li>
+    <li><a href="#visit"><small>06</small>Book a visit</a></li>
+  </ul>
+  <p>Sector 71 · Southern Peripheral Road · Gurugram</p>
+</div>
+
+<!-- ============ INTRO SEQUENCE ============ -->
+<a id="top"></a>
+<div id="intro">
+  <div class="stage" id="stage">
+
+    <div class="layer" id="towerL">
+      <div id="towerBox"><picture><source media="(max-width:700px)" srcset="assets/tower_dusk-m.webp"><img src="assets/tower_dusk.webp" alt="Tonino Lamborghini Residences towers at dusk"></picture></div>
+      <div class="vign"></div>
+      <div id="heroGrad" style="position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.25) 45%,transparent 70%)"></div>
+      <div id="towerShade"></div>
+    </div>
+
+    <div class="layer" id="carL">
+      <div id="carWrap">
+        <img id="carImg" src="assets/car.webp" alt="">
+        <img id="carLit" src="assets/car.webp" alt="">
+        <div class="hl l"></div><div class="hl r"></div>
+      </div>
+    </div>
+
+    <div class="layer" id="lobby"><picture><source media="(max-width:700px)" srcset="assets/lobby-m.webp"><img src="assets/lobby.webp" alt="Sales gallery reception"></picture><div class="vign"></div><div id="lobDim" style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(6,5,4,.78),rgba(6,5,4,.45));opacity:0"></div></div>
+    <div class="layer" id="lift"><picture><source media="(max-width:700px)" srcset="assets/lift-m.webp"><img src="assets/lift.webp" alt="Tonino Lamborghini designed lift interior"></picture><div class="vign" style="background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.75))"></div></div>
+    <div id="ride">
+      <div class="streaks"></div>
+      <div class="disp"><span class="up">▲</span><div class="win"><div class="strip" id="strip"></div></div><small id="dispLbl">Level</small></div>
+    </div>
+    <div class="door l" id="doorL"></div><div class="door r" id="doorR"></div>
+    <div id="panel"><span class="arr">▲</span><span id="floor">SG</span><small>Sales<br>Gallery</small></div>
+
+    <div id="flash"></div>
+    <div id="logo"><img src="assets/logo.webp" alt=""></div>
+
+    <div class="copy" id="c0"><div class="eyebrow">Signature Global &nbsp;×&nbsp; Tonino Lamborghini</div><div class="scrollcue"></div></div>
+    <div class="copy" id="c1">
+      <div class="eyebrow">Sector 71 · Southern Peripheral Road</div>
+      <h1 class="display">A new icon,<br>rising over <em>Gurugram.</em></h1>
+      <div class="facts"><span>3, 4 &amp; 4.5 BHK</span><span>₹4.91 Cr* onwards</span><span>25 : 25 : 50 plan*</span></div>
+    </div>
+    <div class="copy" id="c2"><h2 class="display">Step <em>inside.</em></h2></div>
+    <div class="copy" id="c3"><div class="eyebrow">Arrival</div><h2 class="display">A lift drawn in the <em>Lamborghini</em> line.</h2><p>Gold rails, red light and a single sweep of motion — the journey up is part of the address.</p></div>
+    <div class="copy" id="c4"><div><div class="eyebrow">Level SG</div><h2 class="display">Welcome to the<br><em>Sales Gallery.</em></h2><p>Continue scrolling to explore the residences</p></div></div>
+
+    <div class="progress"><span>Arrive</span><i><b id="pbar"></b></i><span>Enter</span></div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="s" id="about">
+  <div class="wrap about">
+    <div class="arch clip"><picture><source media="(max-width:700px)" srcset="assets/lobby-m.webp"><img loading="lazy" decoding="async" src="assets/lobby.webp" alt="Reception with marble wall and sculpture" style="object-position:62% 50%"></picture></div>
+    <div>
+      <div class="eyebrow rule rv">The Project</div>
+      <h2 class="h2 rv d1">Italian design,<br>at Gurugram's<br><em>most coveted</em> address.</h2>
+      <p class="lede rv d2">Signature Global and the Italian luxury house Tonino Lamborghini come together on Southern Peripheral Road for India's first Tonino Lamborghini branded residences.</p>
+      <p class="lede rv d3">Three towers set across 12.4 acres, with homes shaped by Italian design thinking, premium finishes and a quiet, low-density way of living.</p>
+      <div class="sig rv d3">
+        <div><b>12.4</b><span>Acres</span></div>
+        <div><b>3 · 4 · 4.5</b><span>BHK Residences</span></div>
+        <div><b>₹4.91<small style="font-size:22px"> Cr*</small></b><span>Onwards</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" id="band1">
+  <div class="bg"></div>
+  <div class="ov"></div>
+  <div class="t"><h2 class="h2 rv">Not just a home.<br><em>A statement of arrival.</em></h2></div>
+</div>
+
+<!-- ============ INTERIORS / EVERYDAY ============ -->
+<section class="s" id="inside">
+  <div class="wrap">
+    <div class="insideHead">
+      <h2 class="h2 rv">Step inside<br><em>the everyday.</em></h2>
+      <p class="lede rv d1">From the marble-clad reception to the lift that carries you home, every space speaks the same design language — precise lines, warm metals and a sense of occasion.</p>
+    </div>
+    <div class="arches">
+      <figure class="rv"><div class="arch clip"><picture><source media="(max-width:700px)" srcset="assets/lobby-m.webp"><img loading="lazy" decoding="async" src="assets/lobby.webp" alt="Reception" style="object-position:70% 50%"></picture></div><figcaption><b>The Reception</b><span>Arrival</span></figcaption></figure>
+      <figure class="rv d1"><div class="arch clip"><picture><source media="(max-width:700px)" srcset="assets/lift-m.webp"><img loading="lazy" decoding="async" src="assets/lift.webp" alt="Lift interior" style="object-position:50% 50%"></picture></div><figcaption><b>The Lift</b><span>Ascent</span></figcaption></figure>
+      <figure class="rv d2"><div class="arch clip"><picture><source media="(max-width:700px)" srcset="assets/tower-m.webp"><img loading="lazy" decoding="async" src="assets/tower.webp" alt="Towers" style="object-position:55% 50%"></picture></div><figcaption><b>The Towers</b><span>Skyline</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESIDENCES ============ -->
+<section class="s" id="residences">
+  <div class="wrap res">
+    <div>
+      <div class="eyebrow rule rv">Explore Residences</div>
+      <h2 class="h2 rv d1">Choose your<br><em>level of living.</em></h2>
+      <div class="tabs rv d2" id="tabs">
+        <button class="tab on" data-t="0"><b>3 BHK</b><span>Residence</span></button>
+        <button class="tab" data-t="1"><b>4 BHK</b><span>Residence</span></button>
+        <button class="tab" data-t="2"><b>4.5 BHK</b><span>Residence</span></button>
+      </div>
+      <div class="resInfo rv d3" id="resInfo"></div>
+    </div>
+    <div class="towerPick clip" id="towerPick">
+      <picture><source media="(max-width:700px)" srcset="assets/tower-m.webp"><img loading="lazy" decoding="async" src="assets/tower.webp" alt="Tower elevation"></picture>
+      <div class="vign"></div>
+      <div id="band"></div><a id="bandTip" href="#visit">Request this level →</a>
+      <div class="pickNote"><span class="hov">Hover</span><span class="tap">Tap</span> the tower to explore levels</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIFT ============ -->
+<section class="s" id="liftsec">
+  <div class="wrap liftGrid">
+    <div class="liftImg clip"><picture><source media="(max-width:700px)" srcset="assets/lift-m.webp"><img loading="lazy" decoding="async" src="assets/lift.webp" alt="Lift interior with red light lines"></picture></div>
+    <div>
+      <div class="eyebrow rule rv">Signature Detail</div>
+      <h2 class="h2 rv d1">The lift, <em>reimagined.</em></h2>
+      <p class="lede rv d2">Inspired by the stance and light signature of an Italian supercar: angled red light lines, brushed gold handrails and a central gold grid. A daily ride that feels like a private arrival.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section class="s" id="location">
+  <div class="wrap loc">
+    <div>
+      <div class="eyebrow rule rv">Location</div>
+      <h2 class="h2 rv d1">At the heart of Gurugram's <em>fastest-growing</em> corridor.</h2>
+      <p class="addr rv d2">Sector 71, Southern Peripheral Road, Gurugram, Haryana</p>
+    </div>
+    <ul class="dist">
+      <li class="rv"><div><b>Omaxe Celebration Mall</b><small>Retail</small></div><span>4.6<i>KM</i></span></li>
+      <li class="rv"><div><b>Sri Chaitanya Techno School</b><small>Education</small></div><span>4.8<i>KM</i></span></li>
+      <li class="rv"><div><b>Park Hospital</b><small>Healthcare</small></div><span>5.4<i>KM</i></span></li>
+      <li class="rv"><div><b>Gurugram University</b><small>Education</small></div><span>6.8<i>KM</i></span></li>
+      <li class="rv"><div><b>Sector 55–56 Metro Station</b><small>Transit</small></div><span>11.1<i>KM</i></span></li>
+      <li class="rv"><div><b>DLF Golf Club</b><small>Leisure</small></div><span>15<i>KM</i></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="s" id="visit">
+  <div class="wrap visit">
+    <div>
+      <div class="eyebrow rule rv">Private Preview</div>
+      <h2 class="h2 rv d1">Book a visit to the<br><em>Sales Gallery.</em></h2>
+      <p class="lede rv d2" style="margin-top:28px">Share a few details and a relationship manager will arrange a private walkthrough.</p>
+    </div>
+    <form id="form" class="rv d2" onsubmit="event.preventDefault();this.querySelectorAll('label,.btn').forEach(e=>e.style.display='none');document.getElementById('thanks').style.display='block'">
+      <label>Full name<input required autocomplete="off"></label>
+      <label>Phone<input type="tel" required autocomplete="off"></label>
+      <label class="full">Email<input type="email" autocomplete="off"></label>
+      <label>Residence<select><option>3 BHK</option><option>4 BHK</option><option>4.5 BHK</option></select></label>
+      <label>Preferred day<select><option>This weekend</option><option>Weekday</option><option>Next week</option></select></label>
+      <button class="btn fill" type="submit">Request visit <span>→</span></button>
+      <p id="thanks">Thank you. <em>(Concept demo — no details are sent.)</em></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div><a class="brand" href="#top"><b>Tonino Lamborghini</b><small>Residences · Gurugram</small></a></div>
+    <div>
+      <p>Concept website created for portfolio purposes. Not an official website of, and not affiliated with or endorsed by, Signature Global (India) Ltd., Tonino Lamborghini or Automobili Lamborghini. All trademarks belong to their owners.</p>
+      <p>Project details are drawn from public materials and may change. *Prices and payment plan as advertised; T&amp;C apply. Images are artistic impressions.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="#visit" class="btn fill fab" id="fab">Book a site visit</a>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;      // easeInOutCubic
+const eo=t=>1-Math.pow(1-t,3);                            // easeOutCubic
+const seg=(p,a,b)=>clamp((p-a)/(b-a));                    // 0..1 within [a,b]
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const intro=$('#intro'),stage=$('#stage'),nav=$('#nav'),fab=$('#fab');
+const carL=$('#carL'),carWrap=$('#carWrap'),logo=$('#logo'),flash=$('#flash');
+const towerBox=$('#towerBox'),towerShade=$('#towerShade'),towerL=$('#towerL');
+const lift=$('#lift'),lobby=$('#lobby'),doorL=$('#doorL'),doorR=$('#doorR'),panel=$('#panel'),floorEl=$('#floor');
+const c0=$('#c0'),c1=$('#c1'),c2=$('#c2'),c3=$('#c3'),c4=$('#c4'),pbar=$('#pbar');
+
+// image geometry
+const IW=1586,IH=1160, CROWN={u:1035/IW,v:187/IH}, EMB_H=26/IH, ORIGIN={u:.62,v:.95};
+const HOOD={u:.4955,v:.5806}, BADGE_H=.015;
+let cw,ch,cl,ct;
+let vw,vh,k0,tw,th,tl,tt;
+function layout(){
+  vw=innerWidth;vh=stage.clientHeight||innerHeight;
+  k0=Math.max(vw/IW,vh/IH);
+  tw=IW*k0;th=IH*k0;
+  tl=clamp(vw*.5-.6*tw, vw-tw, 0);
+  tt=clamp(vh*.5-.42*th, vh-th, 0);
+  Object.assign(towerBox.style,{width:tw+'px',height:th+'px',left:tl+'px',top:tt+'px'});
+  const carW=Math.min(vw*.9,vh*1.2); cw=carW/.62; ch=cw*1167/654; cl=vw/2-cw*.498; ct=vh/2-ch*.546;
+  Object.assign(carWrap.style,{width:cw+'px',height:ch+'px',left:cl+'px',top:ct+'px'});
+}
+function towerPt(u,v,z){ // screen coords of image point with current zoom z about ORIGIN
+  const ox=ORIGIN.u*tw, oy=ORIGIN.v*th;
+  return {x:tl+ox+(u*tw-ox)*z, y:tt+oy+(v*th-oy)*z};
+}
+function op(el,v){el.style.opacity=v.toFixed(3);el.style.visibility=v<=0.001?'hidden':'visible'}
+
+let target=0,cur=0,lastArr=null;
+const floors=['G','01','02','03','04','05','06','07','08','09','10','11','12','14','15','16','17','18','19','20','21','22','SG'];
+const rideEl=$('#ride'),streaks=$('#ride .streaks'),strip=$('#strip'),disp=$('#ride .disp'),dispLbl=$('#dispLbl'),upEl=$('#ride .up');
+strip.innerHTML=floors.map(f=>'<div>'+f+'</div>').join('');
+
+function frame(){
+  const r=intro.getBoundingClientRect();
+  const total=intro.offsetHeight-vh;
+  target=clamp(-r.top/total);
+  cur=RM?target:cur+(target-cur)*0.085;
+  if(Math.abs(target-cur)<0.0001)cur=target;
+  render(cur);
+  nav.classList.toggle('solid',scrollY>intro.offsetHeight-vh*1.05);
+  fab.classList.toggle('on',scrollY>intro.offsetHeight-vh*.6);
+  requestAnimationFrame(frame);
+}
+
+function render(p){
+  pbar.style.height=(p*100)+'%';
+
+  /* --- car: zoom into the bonnet badge --- */
+  const midH=Math.min(vh*.22,vw*.3);
+  const mid={x:vw/2,y:vh*.42};
+  const bx0=cl+cw*HOOD.u, by0=ct+ch*HOOD.v, bh0=ch*BADGE_H;
+  const smax=Math.max(8,midH/bh0*2.2);
+  const za=ease(seg(p,.025,.2));
+  const sc=Math.exp(Math.log(smax)*za);
+  const mv=ease(seg(p,.025,.14));
+  const dx=(mid.x-bx0)*mv, dy=(mid.y-by0)*mv;
+  carWrap.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;
+  op(carL,1-ease(seg(p,.11,.19)));
+  op(c0,1-seg(p,.015,.05));
+  /* --- tower --- */
+  const tIn=seg(p,.17,.36);
+  const push=seg(p,.52,.66);
+  const z=lerp(1.14,1.04,eo(tIn))+ease(seg(p,.38,.52))*.03+Math.pow(push,2.2)*5.5;
+  towerBox.style.transform=`scale(${z})`;
+  op(towerBox,eo(tIn));
+  op(towerShade,(1-eo(tIn))*.9+ease(seg(p,.6,.67)));
+  op(towerL,1-seg(p,.66,.68));
+
+  /* --- logo: hood badge -> centre -> crown --- */
+  const crown=towerPt(CROWN.u,CROWN.v,z);
+  const crownH=EMB_H*th*z*1.35;
+  const b=ease(seg(p,.2,.38));
+  const bhNow=bh0*sc, hA=bhNow<midH?bhNow:midH;     // logo grows with the badge, then holds
+  let x=lerp(bx0+dx,crown.x,b), y=lerp(by0+dy,crown.y,b), h=lerp(hA,crownH,b);
+  const lo=seg(p,.06,.12)*(1-seg(p,.385,.41));
+  const w=h*680/770;
+  logo.style.width=w+'px';
+  logo.style.transform=`translate(${x-w/2}px,${y-h/2}px) `;
+  op(logo,lo);
+  // landing flash
+  const f=seg(p,.37,.44);
+  flash.style.left=crown.x+'px';flash.style.top=crown.y+'px';
+  const fs=crownH*(1+f*5);
+  flash.style.width=fs+'px';flash.style.height=fs+'px';
+  op(flash,f>0&&f<1?Math.sin(f*Math.PI)*.9:0);
+
+  /* --- copy --- */
+  document.getElementById('heroGrad').style.opacity=seg(p,.4,.46)*(1-seg(p,.52,.58));
+  op(c1,seg(p,.41,.46)*(1-seg(p,.52,.56)));
+  c1.style.transform=`translateY(${(1-eo(seg(p,.41,.47)))*40}px)`;
+  op(c2,seg(p,.56,.6)*(1-seg(p,.64,.67)));
+  c2.style.transform=`scale(${lerp(.92,1.08,seg(p,.56,.67))})`;
+
+  /* --- lift --- */
+  const lIn=seg(p,.66,.71);
+  const ride=seg(p,.725,.85);
+  const riding=seg(p,.72,.735)*(1-seg(p,.84,.85));
+  op(lift,lIn*(1-seg(p,.885,.89)));
+  const shake=Math.sin(p*2600)*1.4*riding;
+  lift.style.transform=`translateY(${shake}px) scale(${lerp(1.25,1.03,eo(seg(p,.66,.73)))})`;
+  op(c3,seg(p,.69,.71)*(1-seg(p,.725,.74)));
+
+  /* floor counter in the middle of the lift */
+  op(rideEl,seg(p,.715,.735)*(1-seg(p,.875,.885)));
+  rideEl.style.setProperty('--sy',(p*9000).toFixed(0)+'px');
+  streaks.style.opacity=(riding*.9).toFixed(3);
+  const n=floors.length-1, t=ease(ride)*n, base=Math.floor(t);
+  const pos=Math.min(n,base+ease(clamp((t-base-.5)/.5)));
+  strip.style.transform=`translateY(${-pos}em)`;
+  const arrived=ride>=.999;
+  if(arrived!==lastArr){lastArr=arrived;disp.classList.toggle('arrived',arrived);dispLbl.textContent=arrived?'Sales Gallery':'Level';upEl.style.visibility=arrived?'hidden':'visible'}
+
+  /* doors close, then open onto the sales gallery */
+  const close=ease(seg(p,.855,.885)), open=ease(seg(p,.9,.94));
+  const d=close*(1-open);
+  doorL.style.transform=`translateX(${-101+d*101}%)`;
+  doorR.style.transform=`translateX(${101-d*101}%)`;
+  doorL.style.visibility=doorR.style.visibility=(p>.85&&p<.95)?'visible':'hidden';
+  op(panel,seg(p,.86,.88)*(1-seg(p,.915,.935)));
+
+  /* --- lobby --- */
+  op(lobby,seg(p,.885,.89));
+  lobby.style.transform=`scale(${lerp(1.2,1,eo(seg(p,.9,1)))})`;
+  op(c4,seg(p,.94,.97));
+  document.getElementById('lobDim').style.opacity=seg(p,.93,.97);
+  c4.style.transform=`translateY(${(1-eo(seg(p,.94,.98)))*30}px)`;
+}
+
+let lastW=0;addEventListener('resize',()=>{if(innerWidth!==lastW||Math.abs(stage.clientHeight-vh)>40){lastW=innerWidth;layout()}});
+layout();
+// headlight ignition
+setTimeout(()=>stage.classList.add('lit'),350);
+requestAnimationFrame(frame);
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv,.clip').forEach(el=>io.observe(el));
+
+/* parallax band */
+const band=$('#band1 .bg');
+addEventListener('scroll',()=>{const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const t=(r.top+r.height/2-vh/2)/vh;band.style.transform=`translateY(${t*-8}%) scale(1.05)`}},{passive:true});
+
+/* residences */
+const info=[
+ '<p>Three-bedroom residences planned for light, flow and everyday comfort.</p>',
+ '<p>Four-bedroom residences with generous living spaces for larger families.</p>',
+ '<p>The most expansive residence type, for those who want more room to live and entertain.</p>'
+];
+const resInfo=$('#resInfo');
+function setTab(i){document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',i===j));
+  resInfo.innerHTML=info[i]+'<a href="#visit" class="btn">Request floor plan →</a>'}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setTab(+t.dataset.t)));
+setTab(0);
+const tp=$('#towerPick'),bandEl=$('#band'),tip=$('#bandTip');
+function placeBand(e){
+  const r=tp.getBoundingClientRect(); let v=(e.clientY-r.top)/r.height;
+  v=clamp(v,.2,.88); const step=.034; v=Math.round(v/step)*step;
+  bandEl.style.top=(v*100)+'%'; tip.style.top=(v*100+1.8)+'%';
+}
+tp.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')placeBand(e)});
+let justTapped=0;
+tp.addEventListener('pointerdown',e=>{if(e.target===tip&&tp.classList.contains('active'))return;placeBand(e);if(e.pointerType!=='mouse'){tp.classList.add('active');justTapped=Date.now()}});
+tip.addEventListener('click',e=>{if(Date.now()-justTapped<500)e.preventDefault()});
+document.addEventListener('pointerdown',e=>{if(!tp.contains(e.target))tp.classList.remove('active')});
+
+/* hide floating button when the form is on screen */
+new IntersectionObserver(es=>fab.classList.toggle('hide',es[0].isIntersecting),{threshold:.15}).observe(document.getElementById('visit'));
+
+/* mobile menu */
+const mb=$('#menuBtn'),menu=$('#menu');
+function setMenu(o){document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);menu.setAttribute('aria-hidden',!o)}
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+})();
+</script>
+</body>
+</html>
