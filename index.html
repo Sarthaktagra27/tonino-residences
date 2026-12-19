@@ -80,27 +80,9 @@ a{color:inherit;text-decoration:none}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
 .layer{position:absolute;inset:0;will-change:opacity,transform}
 
-/* car */
-#carWrap{position:absolute;left:0;top:0;transform-origin:49.55% 58.06%;will-change:transform,opacity}
-#carWrap img{width:100%;height:100%;object-fit:cover;
-  -webkit-mask-image:radial-gradient(ellipse 48% 22% at 51% 53%,#000 60%,transparent 100%);
-          mask-image:radial-gradient(ellipse 48% 22% at 51% 53%,#000 60%,transparent 100%)}
-#carImg{filter:brightness(0);transition:filter 2.4s ease 1.3s}
-.lit #carImg{filter:brightness(.2) contrast(1.1)}
-.hl{position:absolute;width:13%;aspect-ratio:2.2/1;top:54.6%;transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(235,242,255,.32) 0,rgba(190,210,255,.12) 40%,transparent 70%);
-  mix-blend-mode:screen;opacity:0;pointer-events:none}
-.hl.l{left:25.8%}.hl.r{left:73.8%}
-#carWrap #carLit{position:absolute;inset:0;opacity:0;filter:brightness(1.6) contrast(1.15);
-  -webkit-mask-image:radial-gradient(ellipse 7.5% 3.4% at 25.8% 54.6%,#000 35%,transparent 100%),radial-gradient(ellipse 7.5% 3.4% at 73.8% 54.6%,#000 35%,transparent 100%);
-          mask-image:radial-gradient(ellipse 7.5% 3.4% at 25.8% 54.6%,#000 35%,transparent 100%),radial-gradient(ellipse 7.5% 3.4% at 73.8% 54.6%,#000 35%,transparent 100%)}
-.lit #carLit{animation:flick 1.3s steps(1) forwards}
-.lit .hl{animation:flick 1.3s steps(1) forwards}
-.hl.r{animation-delay:.08s!important}
-@keyframes flick{0%{opacity:0}8%{opacity:.9}12%{opacity:0}22%{opacity:.6}26%{opacity:.1}38%{opacity:1}100%{opacity:1}}
-.beam{position:absolute;left:50%;bottom:-6%;width:140%;height:42%;transform:translateX(-50%);opacity:0;
-  background:radial-gradient(ellipse 50% 60% at 50% 0,rgba(210,225,255,.10),transparent 70%);transition:opacity 2s ease 1.4s;pointer-events:none}
-.lit .beam{opacity:1}
+/* car + tower are drawn on canvases (no giant zoomed layers, so no missing tiles) */
+.cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.srcImg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
 /* logo */
 #logo{position:absolute;left:0;top:0;width:100px;aspect-ratio:680/770;transform-origin:50% 50%;will-change:transform,opacity;opacity:0;z-index:6;
@@ -110,8 +92,6 @@ a{color:inherit;text-decoration:none}
   border:1px solid var(--gold2);box-shadow:0 0 40px 6px rgba(230,207,156,.45),inset 0 0 20px rgba(230,207,156,.4);transform:translate(-50%,-50%)}
 
 /* tower */
-#towerBox{position:absolute;left:0;top:0;transform-origin:62% 95%;will-change:transform;opacity:0}
-#towerBox img{width:100%;height:100%}
 .vign{position:absolute;inset:0;pointer-events:none;background:
   radial-gradient(ellipse 85% 75% at 50% 45%,transparent 55%,rgba(0,0,0,.65) 100%),
   linear-gradient(180deg,rgba(0,0,0,.45) 0,transparent 22%,transparent 62%,rgba(0,0,0,.75) 100%)}
@@ -356,18 +336,15 @@ footer{padding:60px clamp(20px,6vw,96px) 40px;background:#050404;border-top:1px 
   <div class="stage" id="stage">
 
     <div class="layer" id="towerL">
-      <div id="towerBox"><picture><source media="(max-width:700px)" srcset="assets/tower_dusk-m.webp"><img src="assets/tower_dusk.webp" alt="Tonino Lamborghini Residences towers at dusk"></picture></div>
+      <canvas class="cv" id="towerCv" role="img" aria-label="Tonino Lamborghini Residences towers at dusk"></canvas><picture><source media="(max-width:700px)" srcset="assets/tower_dusk-m.webp"><img class="srcImg" id="towerSrc" src="assets/tower_dusk.webp" alt=""></picture>
       <div class="vign"></div>
       <div id="heroGrad" style="position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.25) 45%,transparent 70%)"></div>
       <div id="towerShade"></div>
     </div>
 
     <div class="layer" id="carL">
-      <div id="carWrap">
-        <img id="carImg" src="assets/car.webp" alt="">
-        <img id="carLit" src="assets/car.webp" alt="">
-        <div class="hl l"></div><div class="hl r"></div>
-      </div>
+      <canvas class="cv" id="carCv" aria-hidden="true"></canvas>
+      <img class="srcImg" id="carSrc" src="assets/car.webp" alt="">
     </div>
 
     <div class="layer" id="lobby"><picture><source media="(max-width:700px)" srcset="assets/lobby-m.webp"><img src="assets/lobby.webp" alt="Sales gallery reception"></picture><div class="vign"></div><div id="lobDim" style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(6,5,4,.78),rgba(6,5,4,.45));opacity:0"></div></div>
@@ -531,8 +508,91 @@ const seg=(p,a,b)=>clamp((p-a)/(b-a));                    // 0..1 within [a,b]
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const intro=$('#intro'),stage=$('#stage'),nav=$('#nav'),fab=$('#fab');
-const carL=$('#carL'),carWrap=$('#carWrap'),logo=$('#logo'),flash=$('#flash');
-const towerBox=$('#towerBox'),towerShade=$('#towerShade'),towerL=$('#towerL');
+const carL=$('#carL'),logo=$('#logo'),flash=$('#flash');
+const towerShade=$('#towerShade'),towerL=$('#towerL');
+const carCv=$('#carCv'),carCtx=carCv.getContext('2d'),towerCv=$('#towerCv'),towerCtx=towerCv.getContext('2d');
+const carSrc=$('#carSrc'),towerSrc=$('#towerSrc');
+let DPR=1,litAt=0,carDark=null,carLed=null,carGlow=null,carKey='',towerKey='';
+
+/* Bake the car layers once: a darkened body with a soft oval fade, and the bright LED headlights.
+   Doing this on a small offscreen canvas replaces CSS filters + masks on a huge zoomed element. */
+function bakeCar(){
+  const W=carSrc.naturalWidth,H=carSrc.naturalHeight; if(!W)return;
+  const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
+  const base=mk(),bx=base.getContext('2d'); bx.drawImage(carSrc,0,0);
+  let src;
+  try{src=bx.getImageData(0,0,W,H).data}catch(e){return bakeCarFallback(W,H,mk)} // file:// pages block pixel reads
+  const dark=mk(),dx_=dark.getContext('2d'),dd=dx_.createImageData(W,H),D=dd.data;
+  const led=mk(),lx=led.getContext('2d'),ld=lx.createImageData(W,H),L=ld.data;
+  const lin=(r,a,b)=>r<=a?1:r>=b?0:1-(r-a)/(b-a);
+  const LX=[.258,.738],LY=.546,RX=.075,RY=.034;
+  for(let y=0;y<H;y++){const v=y/H;
+    for(let x=0;x<W;x++){const u=x/W,k=(y*W+x)*4;
+      // body: brightness(.2) contrast(1.1), faded to black outside an oval
+      const ro=Math.hypot((u-.51)/.48,(v-.53)/.22), ao=lin(ro,.6,1);
+      for(let c=0;c<3;c++){const t=src[k+c]/255;
+        D[k+c]=Math.max(0,Math.min(255,((t*.2-.5)*1.1+.5)*255));
+        L[k+c]=Math.max(0,Math.min(255,((t*1.6-.5)*1.15+.5)*255));}
+      D[k+3]=ao*255;
+      // headlights: two small ovals
+      const a1=lin(Math.hypot((u-LX[0])/RX,(v-LY)/RY),.35,1), a2=lin(Math.hypot((u-LX[1])/RX,(v-LY)/RY),.35,1);
+      L[k+3]=(a1+a2*(1-a1))*255;
+    }}
+  dx_.putImageData(dd,0,0); lx.putImageData(ld,0,0);
+  const glow=mk(),gx=glow.getContext('2d');
+  LX.forEach(cx=>{const gw=.13*W,gh=gw/2.2,r=gw/Math.SQRT2;
+    gx.save();gx.translate(cx*W,LY*H);gx.scale(1,gh/gw);
+    const g=gx.createRadialGradient(0,0,0,0,0,r);
+    g.addColorStop(0,'rgba(235,242,255,.32)');g.addColorStop(.4,'rgba(190,210,255,.12)');g.addColorStop(.7,'rgba(190,210,255,0)');
+    gx.fillStyle=g;gx.fillRect(-r,-r,2*r,2*r);gx.restore();});
+  carDark=dark;carLed=led;carGlow=glow;carKey='';
+}
+/* Same result using canvas filters + masks, for pages opened straight from disk */
+function bakeCarFallback(W,H,mk){
+  const oval=(x,cx,cy,rx,ry,a0)=>{x.save();x.translate(cx*W,cy*H);x.scale(1,(ry*H)/(rx*W));
+    const r=rx*W,g=x.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'#000');g.addColorStop(a0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=g;x.fillRect(-r,-r,2*r,2*r);x.restore()};
+  const dark=mk(),d=dark.getContext('2d'); d.filter='brightness(.2) contrast(1.1)'; d.drawImage(carSrc,0,0); d.filter='none';
+  d.globalCompositeOperation='destination-in'; oval(d,.51,.53,.48,.22,.6);
+  const m=mk(),mx=m.getContext('2d'); oval(mx,.258,.546,.075,.034,.35); oval(mx,.738,.546,.075,.034,.35);
+  const led=mk(),l=led.getContext('2d'); l.filter='brightness(1.6) contrast(1.15)'; l.drawImage(carSrc,0,0); l.filter='none';
+  l.globalCompositeOperation='destination-in'; l.drawImage(m,0,0);
+  const glow=mk(),gx=glow.getContext('2d');
+  [.258,.738].forEach(cx=>{const gw=.13*W,gh=gw/2.2,r=gw/Math.SQRT2;
+    gx.save();gx.translate(cx*W,.546*H);gx.scale(1,gh/gw);
+    const g=gx.createRadialGradient(0,0,0,0,0,r);
+    g.addColorStop(0,'rgba(235,242,255,.32)');g.addColorStop(.4,'rgba(190,210,255,.12)');g.addColorStop(.7,'rgba(190,210,255,0)');
+    gx.fillStyle=g;gx.fillRect(-r,-r,2*r,2*r);gx.restore();});
+  carDark=dark;carLed=led;carGlow=glow;carKey='';
+}
+const flickAt=t=>{const f=t/1300;return f<.08?0:f<.12?.9:f<.22?0:f<.26?.6:f<.38?.1:1};
+function sizeCanvas(cv){const w=Math.round(vw*DPR),h=Math.round(vh*DPR);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}}
+function drawCar(sc,dx,dy,bx0,by0){
+  if(!carDark||carL.style.visibility==='hidden')return;
+  const t=litAt?performance.now()-litAt:-1;
+  const bodyA=t<1300?0:ease(clamp((t-1300)/2400));
+  const ledA=t<0?0:flickAt(t), ledB=t<80?0:flickAt(t-80);
+  const key=[sc.toFixed(4),dx.toFixed(1),dy.toFixed(1),bodyA.toFixed(3),ledA,ledB,vw,vh].join();
+  if(key===carKey)return; carKey=key;
+  const c=carCtx; c.setTransform(DPR,0,0,DPR,0,0); c.clearRect(0,0,vw,vh);
+  c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high';
+  const X=bx0+(cl-bx0)*sc+dx, Y=by0+(ct-by0)*sc+dy, W=cw*sc, H=ch*sc;
+  if(bodyA>0){c.globalAlpha=bodyA;c.drawImage(carDark,X,Y,W,H)}
+  const la=Math.max(ledA,ledB);
+  if(la>0){c.globalAlpha=la;c.drawImage(carLed,X,Y,W,H);c.globalCompositeOperation='screen';c.drawImage(carGlow,X,Y,W,H);c.globalCompositeOperation='source-over'}
+  c.globalAlpha=1;
+}
+function drawTower(z){
+  if(!towerSrc.complete||!towerSrc.naturalWidth||towerL.style.visibility==='hidden'||towerCv.style.visibility==='hidden')return;
+  const key=z.toFixed(5)+','+vw+','+vh+','+towerSrc.currentSrc;
+  if(key===towerKey)return; towerKey=key;
+  const c=towerCtx; c.setTransform(DPR,0,0,DPR,0,0); c.clearRect(0,0,vw,vh);
+  c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high';
+  const ox=ORIGIN.u*tw, oy=ORIGIN.v*th;
+  c.drawImage(towerSrc,tl+ox-ox*z,tt+oy-oy*z,tw*z,th*z);
+}
+if(carSrc.complete&&carSrc.naturalWidth)bakeCar();else carSrc.addEventListener('load',bakeCar);
+towerSrc.addEventListener('load',()=>{towerKey=''});
 const lift=$('#lift'),lobby=$('#lobby'),doorL=$('#doorL'),doorR=$('#doorR'),panel=$('#panel'),floorEl=$('#floor');
 const c0=$('#c0'),c1=$('#c1'),c2=$('#c2'),c3=$('#c3'),c4=$('#c4'),pbar=$('#pbar');
 
@@ -547,9 +607,8 @@ function layout(){
   tw=IW*k0;th=IH*k0;
   tl=clamp(vw*.5-.6*tw, vw-tw, 0);
   tt=clamp(vh*.5-.42*th, vh-th, 0);
-  Object.assign(towerBox.style,{width:tw+'px',height:th+'px',left:tl+'px',top:tt+'px'});
   const carW=Math.min(vw*.9,vh*1.2); cw=carW/.62; ch=cw*1167/654; cl=vw/2-cw*.498; ct=vh/2-ch*.546;
-  Object.assign(carWrap.style,{width:cw+'px',height:ch+'px',left:cl+'px',top:ct+'px'});
+  DPR=Math.min(window.devicePixelRatio||1,2); sizeCanvas(carCv); sizeCanvas(towerCv); carKey=towerKey='';
 }
 function towerPt(u,v,z){ // screen coords of image point with current zoom z about ORIGIN
   const ox=ORIGIN.u*tw, oy=ORIGIN.v*th;
@@ -586,15 +645,15 @@ function render(p){
   const sc=Math.exp(Math.log(smax)*za);
   const mv=ease(seg(p,.025,.14));
   const dx=(mid.x-bx0)*mv, dy=(mid.y-by0)*mv;
-  carWrap.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;
   op(carL,1-ease(seg(p,.11,.19)));
+  drawCar(sc,dx,dy,bx0,by0);
   op(c0,1-seg(p,.015,.05));
   /* --- tower --- */
   const tIn=seg(p,.17,.36);
   const push=seg(p,.52,.66);
   const z=lerp(1.14,1.04,eo(tIn))+ease(seg(p,.38,.52))*.03+Math.pow(push,2.2)*5.5;
-  towerBox.style.transform=`scale(${z})`;
-  op(towerBox,eo(tIn));
+  op(towerCv,eo(tIn));
+  drawTower(z);
   op(towerShade,(1-eo(tIn))*.9+ease(seg(p,.6,.67)));
   op(towerL,1-seg(p,.66,.68));
 
@@ -661,7 +720,7 @@ function render(p){
 let lastW=0;addEventListener('resize',()=>{if(innerWidth!==lastW||Math.abs(stage.clientHeight-vh)>40){lastW=innerWidth;layout()}});
 layout();
 // headlight ignition
-setTimeout(()=>stage.classList.add('lit'),350);
+setTimeout(()=>{stage.classList.add('lit');litAt=performance.now()},350);
 requestAnimationFrame(frame);
 
 /* reveals */
